@@ -99,8 +99,11 @@ class OperatonRemoteAdapterAutoConfiguration {
 
   @Bean("operaton-remote-deploy-api")
   @Qualifier("operaton-remote-deploy-api")
-  fun deployApi(deploymentApiClient: DeploymentApiClient): DeploymentApi = DeploymentApiImpl(
-    deploymentApiClient = deploymentApiClient
+  fun deployApi(deploymentApiClient: DeploymentApiClient, properties: OperatonRemoteAdapterProperties): DeploymentApi = DeploymentApiImpl(
+    deploymentApiClient = deploymentApiClient,
+    deployOnlyOnChange = properties.deployment.deployOnlyOnChange,
+    deploymentName = properties.deployment.name,
+    deploymentSource = properties.deployment.source,
   )
 
   @Bean("operaton-remote-evaluate-decision-api")

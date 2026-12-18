@@ -1,5 +1,6 @@
 package dev.bpmcrafters.processengineapi.adapter.operaton.remote.springboot
 
+import dev.bpmcrafters.processengineapi.adapter.operaton.remote.deploy.DeploymentApiImpl
 import dev.bpmcrafters.processengineapi.adapter.operaton.remote.springboot.OperatonRemoteAdapterProperties.Companion.DEFAULT_PREFIX
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.boot.context.properties.DeprecatedConfigurationProperty
@@ -22,12 +23,36 @@ class OperatonRemoteAdapterProperties(
    * Configuration of user tasks.
    */
   @NestedConfigurationProperty
-  val userTasks: UserTasks
+  val userTasks: UserTasks,
+
+  /**
+   * Configuration of resource deployment.
+   */
+  @NestedConfigurationProperty
+  val deployment: Deployment = Deployment(),
 ) {
 
   companion object {
     const val DEFAULT_PREFIX = "dev.bpm-crafters.process-api.adapter.operaton-remote"
   }
+
+  /**
+   * Configuration for resource deployment.
+   */
+  data class Deployment(
+    /**
+     * If `true`, only changed resources of a bundle are deployed as new versions; unchanged ones keep their version.
+     */
+    val deployOnlyOnChange: Boolean = false,
+    /**
+     * Deployment name. Duplicates are filtered only among deployments of the same name and source, so services sharing an engine should use their own name.
+     */
+    val name: String = DeploymentApiImpl.DEFAULT_DEPLOYMENT_NAME,
+    /**
+     * Deployment source, which also scopes duplicate filtering.
+     */
+    val source: String? = null,
+  )
 
   /**
    * Configuration for user task handling.
