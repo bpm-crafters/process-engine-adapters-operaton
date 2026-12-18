@@ -127,9 +127,13 @@ class OperatonEmbeddedAdapterAutoConfiguration {
   fun deploymentApi(
     repositoryService: RepositoryService,
     commandExecutor: EngineCommandExecutor,
+    properties: OperatonEmbeddedAdapterProperties,
   ): DeploymentApi = DeploymentApiImpl(
     repositoryService = repositoryService,
     commandExecutor = commandExecutor,
+    deployOnlyOnChange = properties.deployment.deployOnlyOnChange,
+    deploymentName = properties.deployment.name,
+    deploymentSource = properties.deployment.source,
   )
 
   @Bean("operaton-embedded-user-task-modification-api")
