@@ -14,6 +14,6 @@ annotation class OperatonRemoteProcessTestEngine(
   val image: String = DEFAULT_IMAGE,
 ) {
   companion object {
-    const val DEFAULT_IMAGE = "operaton/operaton:2.1.3"
+    const val DEFAULT_IMAGE = "operaton/operaton:2.2.3"
   }
 }

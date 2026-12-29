@@ -53,7 +53,7 @@ class StartProcessApiImplTest {
   fun `should return distinct definition key and id in meta when started by definition`() {
     // given
     val processInstance = processInstanceFake(id = "someId", processDefinitionId = "simple-process:1:123")
-    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyOrNull(), anyMap())).thenReturn(processInstance)
+    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyMap())).thenReturn(processInstance)
     whenever(processDefinitionMetaDataResolver.getProcessDefinitionKey("simple-process:1:123")).thenReturn("simple-process")
 
     // when
@@ -87,13 +87,13 @@ class StartProcessApiImplTest {
     // given
     val startProcessByDefinitionCmd = StartProcessByDefinitionCmd("definitionKey", { emptyMap() })
     val processInstance: ProcessInstance = processInstanceFake(id = "someId")
-    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyOrNull(), anyMap())).thenReturn(processInstance)
+    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyMap())).thenReturn(processInstance)
 
     // when
     startProcessApi.startProcess(startProcessByDefinitionCmd).get()
 
     // then
-    verify(runtimeService).startProcessInstanceByKey("definitionKey", null, emptyMap())
+    verify(runtimeService).startProcessInstanceByKey("definitionKey", emptyMap())
   }
 
   @Test
@@ -107,7 +107,6 @@ class StartProcessApiImplTest {
     val processInstance = processInstanceFake(id = "someId")
     whenever(runtimeService.startProcessInstanceById(
       anyString(),
-      anyOrNull(),
       anyMap(),
     )).thenReturn(processInstance)
     val processDefinition = processDefinitionFake(id = "definitionId", tenantId = "tenantId")
@@ -118,7 +117,7 @@ class StartProcessApiImplTest {
     startProcessApi.startProcess(startProcessByDefinitionCmd).get()
 
     // then
-    verify(runtimeService).startProcessInstanceById("definitionId", null, emptyMap())
+    verify(runtimeService).startProcessInstanceById("definitionId", emptyMap())
   }
 
   @Test
@@ -262,7 +261,7 @@ class StartProcessApiImplTest {
   fun `should return process instance id in meta`() {
     // given
     val processInstance = processInstanceFake(id = "someId")
-    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyOrNull(), anyMap())).thenReturn(processInstance)
+    whenever(runtimeService.startProcessInstanceByKey(anyString(), anyMap())).thenReturn(processInstance)
 
     // when
     val info = startProcessApi.startProcess(StartProcessByDefinitionCmd("definitionKey", { emptyMap() })).get()

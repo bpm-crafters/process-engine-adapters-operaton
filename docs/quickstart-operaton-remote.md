@@ -27,7 +27,7 @@ delivery (`remote_subscribed`):
   <dependency>
     <groupId>org.operaton.bpm.springboot</groupId>
     <artifactId>operaton-bpm-spring-boot-starter-external-task-client</artifactId>
-    <version>2.1.3</version>
+    <version>2.2.3</version>
   </dependency>
 </dependencies>
 ```

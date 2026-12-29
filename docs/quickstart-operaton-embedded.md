@@ -17,7 +17,7 @@ First of all, add the corresponding adapter and an embedded Operaton starter to 
   <dependency>
     <groupId>org.operaton.bpm.springboot</groupId>
     <artifactId>operaton-bpm-spring-boot-starter</artifactId>
-    <version>2.1.3</version>
+    <version>2.2.3</version>
   </dependency>
 </dependencies>
 ```

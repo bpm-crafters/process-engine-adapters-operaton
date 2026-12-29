@@ -5,6 +5,7 @@ import dev.bpmcrafters.processengineapi.MetaInfo
 import dev.bpmcrafters.processengineapi.MetaInfoAware
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.correlation.applyTenantRestrictions
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.EngineCommandExecutor
+import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.asEngineVariables
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.task.delivery.metaOf
 import dev.bpmcrafters.processengineapi.process.*
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -33,8 +34,10 @@ class StartProcessApiImpl(
           val restrictions = ensureSupported(cmd.restrictions)
           ensureDefinitionKeyMatches(cmd.definitionKey, restrictions)
           val payload = cmd.payloadSupplier.get()
+          val variables = payload.asEngineVariables()
+          val businessKey = payload[CommonRestrictions.BUSINESS_KEY]?.toString()
           val tenantId = restrictions[CommonRestrictions.TENANT_ID]
-          if (!tenantId.isNullOrBlank()) {
+          val instance = if (!tenantId.isNullOrBlank()) {
             val processDefinition = requireNotNull(
               repositoryService
                 .createProcessDefinitionQuery()
@@ -44,18 +47,19 @@ class StartProcessApiImpl(
                 .latestVersion()
                 .singleResult()
             )
-            runtimeService.startProcessInstanceById(
-              processDefinition.id,
-              payload[CommonRestrictions.BUSINESS_KEY]?.toString(),
-              payload,
-            ).toProcessInformation(processDefinitionMetaDataResolver)
+            if (businessKey == null) {
+              runtimeService.startProcessInstanceById(processDefinition.id, variables)
+            } else {
+              runtimeService.startProcessInstanceById(processDefinition.id, businessKey, variables)
+            }
           } else {
-            runtimeService.startProcessInstanceByKey(
-              cmd.definitionKey,
-              payload[CommonRestrictions.BUSINESS_KEY]?.toString(),
-              payload,
-            ).toProcessInformation(processDefinitionMetaDataResolver)
+            if (businessKey == null) {
+              runtimeService.startProcessInstanceByKey(cmd.definitionKey, variables)
+            } else {
+              runtimeService.startProcessInstanceByKey(cmd.definitionKey, businessKey, variables)
+            }
           }
+          instance.toProcessInformation(processDefinitionMetaDataResolver)
         }
 
       is StartProcessByMessageCmd ->

@@ -48,7 +48,7 @@ abstract class AbstractOperatonRemoteApiITestBase : JGivenSpringBaseIntegrationT
 
     @JvmStatic
     @Container
-    val operatonContainer = OperatonRunTestContainer("2.1.3")
+    val operatonContainer = OperatonRunTestContainer("2.2.3")
 
     @JvmStatic
     @DynamicPropertySource

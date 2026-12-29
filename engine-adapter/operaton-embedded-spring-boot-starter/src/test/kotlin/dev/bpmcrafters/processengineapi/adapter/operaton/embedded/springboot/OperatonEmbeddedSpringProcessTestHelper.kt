@@ -41,11 +41,12 @@ class OperatonEmbeddedSpringProcessTestHelper(
   override fun triggerExternalTaskDeliveryManually() = externalTaskDelivery.refresh()
 
   override fun getProcessInformation(instanceId: String): ProcessInformation =
-    runtimeService
-      .createProcessInstanceQuery()
-      .processInstanceId(instanceId)
-      .singleResult()
-      .toProcessInformation(processDefinitionMetaDataResolver)
+    checkNotNull(
+      runtimeService
+        .createProcessInstanceQuery()
+        .processInstanceId(instanceId)
+        .singleResult()
+    ).toProcessInformation(processDefinitionMetaDataResolver)
 
   override fun getActiveElements(instanceId: String): Collection<String> =
     runtimeService.getActiveActivityIds(instanceId)

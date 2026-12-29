@@ -4,6 +4,7 @@ import dev.bpmcrafters.processengineapi.Empty
 import dev.bpmcrafters.processengineapi.adapter.operaton.common.task.ExternalTaskCommandExecutor
 import dev.bpmcrafters.processengineapi.adapter.operaton.common.threading.withThreadContextClassLoader
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.EngineCommandExecutor
+import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.asEngineVariables
 import dev.bpmcrafters.processengineapi.impl.task.SubscriptionRepository
 import dev.bpmcrafters.processengineapi.task.*
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -35,7 +36,7 @@ class OperatonServiceTaskCompletionApiImpl(
 
     logger.debug { "PROCESS-ENGINE-OPERATON-EMBEDDED-006: completing service task ${cmd.taskId}." }
     return commandExecutor.execute {
-      val variables = cmd.get()
+      val variables = cmd.get().asEngineVariables()
       externalTaskCommandExecutor.execute(cmd.taskId) {
         externalTaskService.complete(
           cmd.taskId,
@@ -57,7 +58,7 @@ class OperatonServiceTaskCompletionApiImpl(
   override fun completeTaskByError(cmd: CompleteTaskByErrorCmd): CompletableFuture<Empty> {
     logger.debug { "PROCESS-ENGINE-OPERATON-EMBEDDED-008: throwing error ${cmd.errorCode} in service task ${cmd.taskId}." }
     return commandExecutor.execute {
-      val variables = cmd.get()
+      val variables = cmd.get().asEngineVariables()
       externalTaskCommandExecutor.execute(cmd.taskId) {
         externalTaskService.handleBpmnError(
           cmd.taskId,

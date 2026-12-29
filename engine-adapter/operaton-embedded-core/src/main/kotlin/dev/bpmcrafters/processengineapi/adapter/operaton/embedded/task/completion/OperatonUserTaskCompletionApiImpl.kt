@@ -3,6 +3,8 @@ package dev.bpmcrafters.processengineapi.adapter.operaton.embedded.task.completi
 import dev.bpmcrafters.processengineapi.Empty
 import dev.bpmcrafters.processengineapi.adapter.operaton.common.threading.withThreadContextClassLoader
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.EngineCommandExecutor
+import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.asEngineVariables
+import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.asOptionalEngineArgument
 import dev.bpmcrafters.processengineapi.impl.task.SubscriptionRepository
 import dev.bpmcrafters.processengineapi.task.CompleteTaskByErrorCmd
 import dev.bpmcrafters.processengineapi.task.CompleteTaskCmd
@@ -29,7 +31,7 @@ class OperatonUserTaskCompletionApiImpl(
     return commandExecutor.execute {
       taskService.complete(
         cmd.taskId,
-        cmd.get()
+        cmd.get().asEngineVariables()
       )
       subscriptionRepository.deactivateSubscriptionForTask(cmd.taskId)?.apply {
         withThreadContextClassLoader(termination) {
@@ -47,8 +49,8 @@ class OperatonUserTaskCompletionApiImpl(
       taskService.handleBpmnError(
         cmd.taskId,
         cmd.errorCode,
-        cmd.errorMessage,
-        cmd.get()
+        cmd.errorMessage.asOptionalEngineArgument(),
+        cmd.get().asEngineVariables()
       )
       subscriptionRepository.deactivateSubscriptionForTask(cmd.taskId)?.apply {
         withThreadContextClassLoader(termination) {
