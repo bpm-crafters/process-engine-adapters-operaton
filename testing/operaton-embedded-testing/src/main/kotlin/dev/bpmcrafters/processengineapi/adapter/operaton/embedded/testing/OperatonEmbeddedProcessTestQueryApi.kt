@@ -63,9 +63,9 @@ internal class OperatonEmbeddedProcessTestQueryApi(
       ?.toProcessInformation(metadata)
 
   private fun taskMatches(
-    instanceId: String,
-    definitionId: String,
-    activityId: String,
+    instanceId: String?,
+    definitionId: String?,
+    activityId: String?,
     tenantId: String?,
     restrictions: Map<String, String>
   ) = restrictions.all { (key, value) ->

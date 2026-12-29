@@ -104,11 +104,12 @@ class OperatonEmbeddedProcessTestHelper(private val processEngine: ProcessEngine
   override fun triggerExternalTaskDeliveryManually() = embeddedPullExternalTaskDelivery.refresh()
 
   override fun getProcessInformation(instanceId: String): ProcessInformation =
-    processEngine.runtimeService
-      .createProcessInstanceQuery()
-      .processInstanceId(instanceId)
-      .singleResult()
-      .toProcessInformation(processDefinitionMetaDataResolver)
+    checkNotNull(
+      processEngine.runtimeService
+        .createProcessInstanceQuery()
+        .processInstanceId(instanceId)
+        .singleResult()
+    ).toProcessInformation(processDefinitionMetaDataResolver)
 
   override fun getActiveElements(instanceId: String): Collection<String> =
     processEngine.runtimeService.getActiveActivityIds(instanceId)

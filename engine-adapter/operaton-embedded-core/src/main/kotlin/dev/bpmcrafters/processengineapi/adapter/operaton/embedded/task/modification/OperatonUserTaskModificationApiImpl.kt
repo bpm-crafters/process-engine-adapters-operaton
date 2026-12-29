@@ -2,6 +2,7 @@ package dev.bpmcrafters.processengineapi.adapter.operaton.embedded.task.modifica
 
 import dev.bpmcrafters.processengineapi.Empty
 import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.EngineCommandExecutor
+import dev.bpmcrafters.processengineapi.adapter.operaton.embedded.shared.asEngineVariables
 import dev.bpmcrafters.processengineapi.task.*
 import dev.bpmcrafters.processengineapi.task.ChangeAssignmentModifyTaskCmd.*
 import dev.bpmcrafters.processengineapi.task.ChangeDatesModifyTaskCmd.*
@@ -62,7 +63,7 @@ class OperatonUserTaskModificationApiImpl(
 
   private fun changePayload(cmd: ChangePayloadModifyTaskCmd) {
     when (cmd) {
-      is UpdatePayloadTaskCmd -> taskService.setVariablesLocal(cmd.taskId, cmd.get())
+      is UpdatePayloadTaskCmd -> taskService.setVariablesLocal(cmd.taskId, cmd.get().asEngineVariables())
       is DeletePayloadTaskCmd -> taskService.removeVariablesLocal(cmd.taskId, cmd.get())
       is ClearPayloadTaskCmd -> taskService.removeAllVariablesLocal(cmd.taskId)
       else -> throw UnsupportedOperationException("Unsupported command ${cmd.javaClass.canonicalName ?: cmd.javaClass.name}.")

@@ -3,7 +3,7 @@
 This example is a test that we can invoke API defined in Kotlin from Java. It utilizes the API directly and runs an
 embedded Operaton engine in a Spring Boot 4 application.
 
-The example uses the public Operaton artifacts in version `2.1.3`. The example adds `spring-boot-starter-jdbc`,
+The example uses the public Operaton artifacts in version `2.2.3`. The example adds `spring-boot-starter-jdbc`,
 because the embedded engine needs a `DataSource` and transaction manager.
 
 This variant keeps Operaton Spin with the JSON-Jackson data format on the classpath. Because Spin still depends on the

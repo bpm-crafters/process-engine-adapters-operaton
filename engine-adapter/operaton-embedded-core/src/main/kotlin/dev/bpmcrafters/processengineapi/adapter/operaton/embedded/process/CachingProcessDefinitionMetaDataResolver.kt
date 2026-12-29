@@ -1,6 +1,7 @@
 package dev.bpmcrafters.processengineapi.adapter.operaton.embedded.process
 
 import org.operaton.bpm.engine.RepositoryService
+import org.operaton.bpm.engine.repository.ProcessDefinition
 
 /**
  * Simple in-memory caching resolver for process definition for a given process definition id.
@@ -21,11 +22,7 @@ data class CachingProcessDefinitionMetaDataResolver(
       null
     } else {
       return keys.getOrPut(processDefinitionId) {
-        repositoryService
-          .createProcessDefinitionQuery()
-          .processDefinitionId(processDefinitionId)
-          .singleResult()
-          .key
+        findProcessDefinition(processDefinitionId).key
       }
     }
   }
@@ -40,12 +37,16 @@ data class CachingProcessDefinitionMetaDataResolver(
       null
     } else {
       return versionTags.getOrPut(processDefinitionId) {
-        repositoryService
-          .createProcessDefinitionQuery()
-          .processDefinitionId(processDefinitionId)
-          .singleResult()
-          .versionTag
+        findProcessDefinition(processDefinitionId).versionTag
       }
     }
   }
+
+  private fun findProcessDefinition(processDefinitionId: String): ProcessDefinition =
+    checkNotNull(
+      repositoryService
+        .createProcessDefinitionQuery()
+        .processDefinitionId(processDefinitionId)
+        .singleResult()
+    ) { "Process definition '$processDefinitionId' not found." }
 }

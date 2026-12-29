@@ -3,7 +3,7 @@
 [![incubating](https://img.shields.io/badge/lifecycle-INCUBATING-orange.svg)](https://github.com/holisticon#open-source-lifecycle)
 [![Development branches](https://github.com/bpm-crafters/process-engine-adapters-operaton/actions/workflows/development.yml/badge.svg)](https://github.com/bpm-crafters/process-engine-adapters-operaton/actions/workflows/development.yml)
 [![Maven Central Version](https://img.shields.io/maven-central/v/dev.bpm-crafters.process-engine-adapters/process-engine-adapter-operaton-bom)](https://maven-badges.herokuapp.com/maven-central/dev.bpm-crafters.process-engine-adapters/process-engine-adapter-operaton-bom)
-[![Compatible with Operaton](https://img.shields.io/badge/Compatible%20with-Operaton%202.1.3-1a7f5a.svg)](https://operaton.org)
+[![Compatible with Operaton](https://img.shields.io/badge/Compatible%20with-Operaton%202.2.3-1a7f5a.svg)](https://operaton.org)
 
 ## Purpose of the library
 

@@ -14,7 +14,7 @@ If `spring.threads.virtual.enabled=true` and the application runs on Java 21 or 
 `SimpleAsyncTaskScheduler` for Spring's default `taskScheduler` bean. Otherwise, it falls back to a
 `ThreadPoolTaskScheduler`.
 
-The examples use Operaton `2.1.3`, published on Maven Central.
+The examples use Operaton `2.2.3`, published on Maven Central.
 
 Embedded Spring Boot 4 applications need a working `DataSource` and transaction manager, for example via
 `spring-boot-starter-jdbc` — since the Spring Boot 4 module split, the JDBC auto-configurations are not brought in
@@ -69,7 +69,7 @@ The adapter starter does not bring an embedded Operaton engine on its own. Add i
   <dependency>
     <groupId>org.operaton.bpm.springboot</groupId>
     <artifactId>operaton-bpm-spring-boot-starter</artifactId>
-    <version>2.1.3</version>
+    <version>2.2.3</version>
   </dependency>
 </dependencies>
 ```

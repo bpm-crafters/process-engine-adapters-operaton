@@ -24,7 +24,7 @@ official Operaton external task client is optional and only needed when service 
 |----------|-----------------------|
 | Remote adapter in general | `process-engine-adapter-operaton-remote-spring-boot-starter` plus a Feign-based Camunda 7 REST client starter |
 | Service tasks with `remote_scheduled` | Same as above |
-| Service tasks with `remote_subscribed` | Same as above, plus `org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-external-task-client:2.1.3` |
+| Service tasks with `remote_subscribed` | Same as above, plus `org.operaton.bpm.springboot:operaton-bpm-spring-boot-starter-external-task-client:2.2.3` |
 
 The adapter targets Spring Boot 4, so use the Boot-4 variant of the community REST client starter:
 

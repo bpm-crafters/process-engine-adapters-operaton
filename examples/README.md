@@ -1,6 +1,6 @@
 # Examples
 
-All examples run on the root Spring Boot version (4.0.x) against Operaton `2.1.3`.
+All examples run on the root Spring Boot version (4.2.x) against Operaton `2.2.3`.
 
 ## Operaton embedded
 
